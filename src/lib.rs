@@ -1,6 +1,16 @@
+// RASCIIGRAPH lib.rs Forked by Paul Nielan on February 12, 2023
+//
+// Notes: The final plot is a string. Vec is used heavily. It look like _i and _j are
+//	do not need a let. 
+
 use std::vec::Vec;
 
 #[derive(Default)]
+
+
+// BEGIN "CLASS" CONFIG
+// This use of a struct and a impl is simple class-like encapsulation in Rust
+
 pub struct Config {
     width: u32,
     height: u32,
@@ -29,10 +39,12 @@ impl Config {
         self
     }
 }
+// END "CLASS" CONFIG
 
 pub fn plot(series: Vec<f64>, config: Config) -> String {
     plot_many(vec![series], config)
-}
+} // end plot
+
 
 pub fn plot_many(mut series: Vec<Vec<f64>>, mut config: Config) -> String {
     let mut len_max = series.iter().map(|s| s.len()).max().unwrap_or(0);
@@ -191,6 +203,8 @@ pub fn plot_many(mut series: Vec<Vec<f64>>, mut config: Config) -> String {
         }
     }
 
+// This operation starts with plot (a vector of vectors) and uses vector operations
+//  to produce a sting called res, the return value of plot many.
     let mut res: String = plot
         .into_iter()
         .map(|line| line.join(""))
@@ -208,7 +222,7 @@ pub fn plot_many(mut series: Vec<Vec<f64>>, mut config: Config) -> String {
         res.push_str(config.caption.as_ref());
     }
     res
-}
+} // end plot_many
 
 fn interpolate(series: &[f64], count: u32) -> Vec<f64> {
     let mut result = Vec::new();
@@ -227,11 +241,11 @@ fn interpolate(series: &[f64], count: u32) -> Vec<f64> {
     }
     result.push(series[series.len() - 1]);
     result
-}
+} // end interpolate
 
 fn linear_interpolate(before: f64, after: f64, at_point: f64) -> f64 {
     before + (after - before) * at_point
-}
+} // end linearinterpolate
 
 fn min_max(series: &[f64]) -> (f64, f64) {
     let min = series
@@ -241,7 +255,11 @@ fn min_max(series: &[f64]) -> (f64, f64) {
         .iter()
         .fold(std::f64::MIN, |accu, &x| if x > accu { x } else { accu });
     (min, max)
-}
+} // end min_max
+
+
+// TESTS START HERE
+
 
 #[cfg(test)]
 #[rustfmt::skip]
